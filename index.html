@@ -1,0 +1,1235 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ترتيب سور القرآن</title>
+<meta name="claude:search" content="اختبار فردي لحفظ ترتيب سور القرآن الكريم لطلاب حلقة أبو نايف البطران. يكتب الطالب اسمه ثم يختار جزءاً من الأجزاء الثلاثين أو نطاقاً من السور، ويراجع الترتيب مع عدد الآيات، ثم يرتب السور المخلوطة أو يجيب أسئلة قبل وبعد. في النهاية تظهر بطاقة نتيجة فيها الزمن وملخص الاختبار وسور المراجعة مع قصاصات احتفال وصوت بسيط اختياري. زخارف إسلامية بالأخضر والذهبي تناسب الجوال والآيباد.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@500;600;700&display=swap">
+<style>
+/* Layout: emerald hero with the halaqa lockup (new gold medallion beside the Kufi title), faint khatam pattern fixed behind one centered column of framed cards, a celebratory result card, and a framed dua + signature footer. */
+:root{
+  --bg:#F1F4EF; --surface:#FFFFFF; --ink:#10261F; --muted:#56695F; --line:#D3DDD4; --slot:#E6EDE7;
+  --primary:#0A5C4A; --primary-ink:#FFFFFF; --gold:#8F6A12; --gold-fill:#C9A24A; --gold-soft:#F1E3B4;
+  --good:#1E8E5A; --bad:#C23B3B;
+  --hero:#0A3F34; --hero-2:#062C25; --hero-ink:#F6F1DC; --hero-gold:#DDBB63;
+  --orn:#0A5C4A; --orn-op:.09;
+  --font-title:"Reem Kufi","Amiri",serif;
+  --font-brand:"Amiri","Traditional Arabic","Geeza Pro",serif;
+  --font-script:"Aref Ruqaa","Amiri",serif;
+  --font-name:"Amiri","Traditional Arabic","Geeza Pro",serif;
+  --font-body:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#09140F; --surface:#112219; --ink:#E7F0EA; --muted:#9BB0A5; --line:#213A2E; --slot:#183026;
+    --primary:#3FBF9F; --primary-ink:#04201A; --gold:#DDBB63; --gold-fill:#DDBB63; --gold-soft:#F1E3B4;
+    --good:#52C98D; --bad:#FF8080; --hero:#0C2A22; --hero-2:#071A15; --orn:#DDBB63; --orn-op:.1;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#09140F; --surface:#112219; --ink:#E7F0EA; --muted:#9BB0A5; --line:#213A2E; --slot:#183026;
+  --primary:#3FBF9F; --primary-ink:#04201A; --gold:#DDBB63; --gold-fill:#DDBB63; --gold-soft:#F1E3B4;
+  --good:#52C98D; --bad:#FF8080; --hero:#0C2A22; --hero-2:#071A15; --orn:#DDBB63; --orn-op:.1;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-body); font-size:16px; line-height:1.65}
+h1,h2,h3{margin:0; text-wrap:balance; line-height:1.35}
+h2{font-family:var(--font-title); font-weight:600; font-size:1.35rem; display:flex; align-items:center; gap:10px}
+h3{font-family:var(--font-body); font-weight:600; font-size:1rem}
+p{margin:0}
+.muted{color:var(--muted)}
+h2.script{font-family:var(--font-script); font-weight:700; font-size:1.9rem; line-height:1.5; display:block}
+.step{
+  flex:none; width:34px; height:34px; border-radius:50%; display:grid; place-items:center;
+  font-family:var(--font-title); font-size:1.05rem; font-weight:700; color:var(--primary-ink); background:var(--primary);
+  box-shadow:0 0 0 3px var(--surface), 0 0 0 4.5px var(--gold-fill);
+}
+
+/* background ornaments */
+.bg{position:fixed; inset:0; z-index:0; pointer-events:none; color:var(--orn); overflow:hidden}
+.bg .tile{position:absolute; inset:0; width:100%; height:100%; opacity:var(--orn-op)}
+.bg .rosette{position:absolute; width:min(70vw, 520px); height:auto; opacity:calc(var(--orn-op) * 1.6)}
+.bg .r1{bottom:-14%; inset-inline-start:-14%}
+.bg .r2{top:22%; inset-inline-end:-18%}
+
+.wrap{
+  position:relative; z-index:1; max-width:760px; margin-inline:auto; min-width:0;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* hero */
+.hero{
+  position:relative; z-index:1; color:var(--hero-ink); overflow:hidden;
+  margin-top:calc(-1 * env(safe-area-inset-top, 0px));
+  background:radial-gradient(120% 140% at 50% 0%, color-mix(in srgb, var(--hero) 78%, #1f8f74) 0%, var(--hero) 48%, var(--hero-2) 100%);
+}
+.hero svg.lattice{position:absolute; inset:0; width:100%; height:100%; color:var(--hero-gold); opacity:.15}
+.hero .wrap{display:flex; align-items:center; gap:18px; padding-block:calc(env(safe-area-inset-top, 0px) + 66px) 40px}
+.hero .txt{display:flex; flex-direction:column; align-items:flex-start; gap:6px; min-width:0}
+.hero .eyebrow{font-size:.88rem; letter-spacing:.04em; color:var(--hero-gold); font-weight:500}
+.hero h1{font-family:var(--font-title); font-weight:700; font-size:clamp(1.7rem, 7vw, 3.4rem); color:var(--hero-ink); text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.hero .orn{width:min(210px, 100%); height:16px; color:var(--hero-gold)}
+.hero .sub{font-family:var(--font-name); font-size:1.15rem; opacity:.9}
+.hero .edge{position:absolute; inset-inline:0; bottom:0; height:16px; width:100%; color:var(--hero-gold)}
+.emblem{flex:none; width:124px; height:124px; filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.emblem .e-ring{fill:none; stroke:var(--hero-gold); stroke-width:1}
+.emblem .e-dots{fill:none; stroke:var(--hero-gold); stroke-width:2.4; stroke-linecap:round; stroke-dasharray:.1 11.13; opacity:.95}
+.emblem .e-star{fill:none; stroke:var(--hero-gold); stroke-width:1; opacity:.3}
+.emblem .e-line{fill:none; stroke:var(--hero-gold); stroke-width:1.1}
+.emblem .e-gold{fill:var(--hero-gold)}
+.emblem .e-t1{font-family:var(--font-title); font-weight:700; font-size:20px; fill:var(--hero-gold)}
+.emblem .e-t2{font-family:var(--font-title); font-weight:700; font-size:27px; fill:var(--hero-ink)}
+.emblem .e-mini{display:none}
+.hero.compact .wrap{padding-block:calc(env(safe-area-inset-top, 0px) + 62px) 24px; gap:12px}
+.hero.compact .sub, .hero.compact .orn, .hero.compact .eyebrow{display:none}
+.hero.compact h1{font-size:clamp(1.3rem, 5vw, 1.8rem)}
+.hero.compact .emblem{width:72px; height:72px}
+.tools{position:absolute; z-index:2; top:calc(env(safe-area-inset-top, 0px) + 12px); inset-inline-end:max(14px, env(safe-area-inset-right, 0px)); display:flex; gap:8px}
+.tools button{
+  width:40px; height:40px; min-height:0; padding:0; border-radius:50%; display:grid; place-items:center;
+  background:rgba(0,0,0,.22); color:var(--hero-ink); border:1px solid color-mix(in srgb, var(--hero-gold) 60%, transparent);
+}
+.tools svg{width:20px; height:20px}
+
+main{padding-block:26px 8px; display:flex; flex-direction:column; gap:18px; min-width:0}
+section.screen{display:flex; flex-direction:column; gap:18px; min-width:0; animation:rise .3s ease-out}
+@keyframes rise{from{opacity:0; transform:translateY(8px)}}
+.card-box{
+  background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:20px;
+  display:flex; flex-direction:column; gap:14px; min-width:0;
+  outline:1px solid color-mix(in srgb, var(--gold-fill) 42%, transparent); outline-offset:-7px;
+  box-shadow:0 10px 28px -18px rgba(10,60,48,.4);
+}
+.row{display:flex; gap:12px; align-items:center; flex-wrap:wrap; min-width:0}
+.between{justify-content:space-between}
+
+/* controls */
+button{
+  font:inherit; font-weight:600; cursor:pointer; border-radius:12px; border:1px solid var(--line);
+  background:var(--surface); color:var(--ink); padding:10px 18px; min-height:46px;
+}
+button:hover:not(:disabled){border-color:var(--primary)}
+button.primary{background:var(--primary); color:var(--primary-ink); border-color:var(--primary); font-size:1.05rem}
+button.ghost{background:transparent}
+button:focus-visible, input:focus-visible{outline:3px solid var(--gold-fill); outline-offset:2px}
+button:disabled{cursor:default}
+label.lbl{font-weight:600}
+input[type="text"]{
+  font-family:var(--font-script); font-weight:700; font-size:1.55rem; width:100%; min-height:58px; padding:8px 16px; border-radius:12px;
+  border:1.5px solid var(--line); background:var(--bg); color:var(--ink);
+}
+input[type="text"]::placeholder{font-family:var(--font-body); font-weight:400; font-size:1rem; color:var(--muted)}
+.err{color:var(--bad); font-weight:500; min-height:1.5em}
+
+/* juz picker */
+.juz{display:grid; grid-template-columns:repeat(auto-fill, minmax(54px, 1fr)); gap:8px}
+.chips{display:flex; flex-wrap:wrap; gap:8px}
+.chip{padding:8px 12px; min-height:44px; min-width:0}
+.juz .chip{padding-inline:4px; font-family:var(--font-title); font-size:1.25rem; font-weight:700}
+.chip[aria-pressed="true"]{background:var(--primary); color:var(--primary-ink); border-color:var(--primary)}
+.juz .chip.amma{grid-column:span 2; font-size:1.05rem}
+.info{background:var(--slot); border-radius:12px; padding:10px 14px; font-weight:500}
+.info b{font-family:var(--font-name); font-size:1.15rem}
+
+/* modes */
+.modes{display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:10px}
+.mode{text-align:start; display:flex; flex-direction:column; gap:2px; padding:14px; min-height:0}
+.mode span{font-weight:400; font-size:.9rem; color:var(--muted)}
+.mode[aria-pressed="true"]{border:2px solid var(--primary); background:color-mix(in srgb, var(--primary) 9%, var(--surface))}
+.check{display:flex; align-items:center; gap:10px; font-weight:500}
+.check input{width:20px; height:20px; accent-color:var(--primary)}
+
+/* surah cards */
+.grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(112px, 1fr)); gap:10px; min-width:0}
+.card{
+  position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; text-align:center;
+  min-height:68px; padding:24px 8px 9px; border-radius:12px; background:var(--slot); border:1px solid var(--line);
+  font-family:var(--font-name); font-size:1.3rem; line-height:1.2; min-width:0; color:var(--ink);
+}
+.card small{font-family:var(--font-body); font-size:.72rem; color:var(--muted)}
+.card .n{
+  position:absolute; top:4px; inset-inline-start:9px; font-family:var(--font-title); font-size:.95rem; font-weight:700;
+  color:var(--gold); font-variant-numeric:tabular-nums;
+}
+.slot.empty{background:transparent; border-style:dashed}
+.slot.filled{border-color:var(--good); background:color-mix(in srgb, var(--good) 10%, var(--surface))}
+.pool .card{background:var(--surface); cursor:pointer; padding-top:10px; min-height:58px}
+.pool .card:hover{border-color:var(--primary)}
+.pool .card.used{visibility:hidden}
+.pool .card.wrong{border-color:var(--bad); background:color-mix(in srgb, var(--bad) 14%, var(--surface)); animation:shake .35s}
+.pool .card.glow{border-color:var(--gold-fill); box-shadow:0 0 0 3px color-mix(in srgb, var(--gold-fill) 45%, transparent)}
+@keyframes shake{25%{transform:translateX(6px)} 75%{transform:translateX(-6px)}}
+
+.stats{display:flex; gap:18px; flex-wrap:wrap; font-variant-numeric:tabular-nums; font-size:.95rem}
+.stats b{font-family:var(--font-title); font-weight:600; font-size:1.1rem}
+.bar{height:8px; border-radius:99px; background:var(--slot); overflow:hidden}
+.bar i{display:block; height:100%; width:0; background:linear-gradient(90deg, var(--gold-fill), var(--primary)); transition:width .25s}
+.msg{min-height:1.7em; font-weight:500}
+.msg.bad{color:var(--bad)} .msg.good{color:var(--good)}
+
+/* quiz */
+.q{display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; padding-block:8px}
+.q .ask{font-size:1.05rem; color:var(--muted)}
+.q .big{font-family:var(--font-name); font-weight:700; font-size:2.4rem; line-height:1.2; color:var(--primary)}
+.q .num{font-size:.95rem; color:var(--gold); font-weight:600}
+.opts{display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px}
+.opt{font-family:var(--font-name); font-size:1.4rem; font-weight:700; min-height:60px}
+.opt.ok{border-color:var(--good); background:color-mix(in srgb, var(--good) 16%, var(--surface))}
+.opt.no{border-color:var(--bad); background:color-mix(in srgb, var(--bad) 14%, var(--surface))}
+
+/* result card */
+.result{align-items:center; text-align:center; gap:14px; border:2px solid var(--gold-fill)}
+.result .tag{font-size:.85rem; letter-spacing:.06em; color:var(--gold); font-weight:600}
+.result .cheer{font-family:var(--font-title); font-weight:600; font-size:1.3rem; color:var(--primary); text-wrap:balance}
+.result .who{font-family:var(--font-script); font-weight:700; font-size:2.7rem; line-height:1.5; overflow-wrap:anywhere}
+.ring{position:relative; width:150px; height:150px}
+.ring svg{width:100%; height:100%; transform:rotate(-90deg)}
+.ring .track{stroke:var(--slot)}
+.ring .val{stroke:var(--gold-fill); stroke-linecap:round; transition:stroke-dashoffset 1s ease-out}
+.ring .score{position:absolute; inset:0; display:grid; place-items:center; font-family:var(--font-title); font-size:2.3rem; font-weight:700; font-variant-numeric:tabular-nums}
+.ring .score small{font-size:1rem; font-weight:500}
+.grade{font-family:var(--font-title); font-size:1.5rem; color:var(--primary); font-weight:600}
+.timebox{
+  display:flex; align-items:center; justify-content:center; gap:12px; padding:10px 22px; border-radius:99px;
+  background:color-mix(in srgb, var(--gold-fill) 14%, var(--surface)); border:1.5px solid var(--gold-fill);
+}
+.timebox svg{width:26px; height:26px; color:var(--gold); flex:none}
+.timebox .tl{font-size:.9rem; color:var(--muted)}
+.timebox b{font-family:var(--font-title); font-size:1.9rem; font-weight:700; font-variant-numeric:tabular-nums; line-height:1.2}
+.facts{display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:10px; width:100%}
+.fact{background:var(--slot); border-radius:12px; padding:10px; display:flex; flex-direction:column; gap:2px; min-width:0}
+.fact span{font-size:.8rem; color:var(--muted)}
+.fact b{font-variant-numeric:tabular-nums; overflow-wrap:anywhere}
+.weak{width:100%; display:flex; flex-direction:column; gap:8px; align-items:center}
+.weak .chips{justify-content:center}
+.weak .chips span{font-family:var(--font-name); font-size:1.15rem; background:color-mix(in srgb, var(--bad) 12%, var(--surface)); border:1px solid color-mix(in srgb, var(--bad) 40%, var(--line)); padding:2px 12px; border-radius:99px}
+textarea.copybox{width:100%; min-height:110px; font:inherit; padding:10px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink)}
+
+.tools button.tbtn{width:auto; border-radius:20px; padding:0 14px; font-size:.9rem}
+.sub-opts{display:flex; flex-direction:column; gap:8px}
+.sub-opts h3{font-size:.95rem}
+.sel{font:inherit; padding:8px 10px; min-height:44px; border-radius:10px; border:1.5px solid var(--line); background:var(--bg); color:var(--ink); max-width:100%}
+.sendnote{font-weight:500; font-size:.9rem}
+.stu{border:1px solid var(--line); border-radius:12px; background:var(--slot); overflow:hidden}
+.stu>summary{cursor:pointer; padding:12px 14px; display:flex; gap:10px; justify-content:space-between; flex-wrap:wrap; font-weight:600; list-style:none}
+.stu>summary b{font-family:var(--font-title); color:var(--primary)}
+.att{padding:10px 14px; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:6px; font-size:.92rem}
+.att .top{display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap}
+.att ul{margin:0; padding-inline-start:20px}
+.cel{position:fixed; z-index:60; inset-inline:0; top:calc(env(safe-area-inset-top,0px) + 10px); display:flex; justify-content:center; padding-inline:12px; pointer-events:none}
+.cel>div{pointer-events:auto; background:linear-gradient(135deg,var(--hero),var(--hero-2)); color:var(--hero-ink); border:2px solid var(--hero-gold); border-radius:18px; padding:14px 22px; text-align:center; box-shadow:0 14px 34px -8px rgba(0,0,0,.55); animation:drop .6s cubic-bezier(.2,1.3,.4,1)}
+.cel b{display:block; font-family:var(--font-script); font-size:1.7rem; line-height:1.5}
+.cel span{font-family:var(--font-title); color:var(--hero-gold); font-size:1.15rem}
+@keyframes drop{from{transform:translateY(-120%); opacity:0}}
+canvas#confetti{position:fixed; inset:0; z-index:50; pointer-events:none}
+
+/* history */
+.hist{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px}
+.hist li{display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:8px 12px; border-radius:10px; background:var(--slot); font-variant-numeric:tabular-nums; min-width:0}
+.hist b{font-family:var(--font-title); color:var(--primary)}
+
+/* dua + signature */
+.dua{
+  display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center;
+  margin-block:6px 40px; padding:30px 22px; border-radius:22px; background:var(--surface);
+  border:1px solid var(--line); outline:1px solid color-mix(in srgb, var(--gold-fill) 50%, transparent); outline-offset:-8px;
+  box-shadow:0 12px 32px -20px rgba(10,60,48,.5);
+}
+.dua .divider{width:min(240px, 70%); height:20px; color:var(--gold)}
+.dua .ayah{font-family:var(--font-name); font-size:1.55rem; font-weight:700; color:var(--primary); line-height:1.8; unicode-bidi:isolate}
+.dua .ref{font-size:.78rem; color:var(--muted)}
+.dua .text{font-family:var(--font-name); font-size:1.05rem; line-height:2.1; max-width:28em; text-wrap:balance; color:var(--muted)}
+.sign{
+  display:flex; flex-direction:column; align-items:center; gap:2px; width:100%; margin-top:12px; padding-top:18px;
+  border-top:1px solid color-mix(in srgb, var(--gold-fill) 45%, transparent);
+}
+.sign .lead{display:flex; align-items:center; gap:12px; font-family:var(--font-title); font-weight:500; font-size:1rem; color:var(--muted); letter-spacing:.02em}
+.sign .namerow{display:flex; align-items:center; gap:14px; width:100%; min-width:0}
+.sign .ln{flex:1 1 0; min-width:0; height:1px; background:linear-gradient(to left, transparent, var(--gold-fill))}
+.sign .ln:last-child{transform:scaleX(-1)}
+.sign .lead i{display:block; width:7px; height:7px; background:var(--gold-fill); transform:rotate(45deg)}
+.sign .teacher{flex:0 1 auto; font-family:var(--font-title); font-weight:700; font-size:2rem; line-height:1.6; color:var(--gold); text-align:center; text-wrap:balance}
+.sign .flourish{width:min(300px, 80%); height:22px; color:var(--gold)}
+
+/* tablet and larger */
+@media (min-width:700px){
+  body{font-size:17px}
+  .wrap{max-width:860px}
+  h2{font-size:1.55rem}
+  h2.script{font-size:2.3rem}
+  .card-box{padding:30px; gap:18px}
+  .hero .wrap{padding-block:calc(env(safe-area-inset-top, 0px) + 70px) 54px; gap:30px}
+  .emblem{width:178px; height:178px}
+  .hero .orn{height:18px}
+  .hero.compact .wrap{padding-block:calc(env(safe-area-inset-top, 0px) + 66px) 28px}
+  .hero.compact .emblem{width:84px; height:84px}
+  .tools{top:calc(env(safe-area-inset-top, 0px) + 16px)}
+  .grid{grid-template-columns:repeat(auto-fill, minmax(136px, 1fr)); gap:12px}
+  .card{font-size:1.5rem; min-height:80px; padding-top:28px}
+  .card small{font-size:.8rem}
+  .pool .card{min-height:70px}
+  .juz{grid-template-columns:repeat(auto-fill, minmax(66px, 1fr))}
+  .juz .chip{font-size:1.35rem; min-height:50px}
+  .q .big{font-size:3.2rem}
+  .opt{font-size:1.6rem; min-height:68px}
+  .ring{width:190px; height:190px}
+  .ring .score{font-size:2.9rem}
+  .result .who{font-size:3.3rem}
+  .timebox b{font-size:2.3rem}
+  .dua{padding:38px 40px}
+  .dua .text{font-size:1.2rem}
+  .dua .ayah{font-size:1.9rem}
+  .sign .teacher{font-size:3.1rem}
+}
+@media (min-width:1000px){
+  .wrap{max-width:980px}
+}
+@media (prefers-reduced-motion: reduce){
+  section.screen{animation:none} .pool .card.wrong{animation:none} .bar i, .ring .val{transition:none}
+  html{scroll-behavior:auto}
+}
+</style>
+
+<div id="app" dir="rtl" lang="ar">
+
+<div class="bg" aria-hidden="true">
+  <svg class="tile" focusable="false">
+    <defs>
+      <pattern id="khatam" width="80" height="80" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="currentColor" stroke-width="1">
+          <rect x="16" y="16" width="48" height="48"/>
+          <rect x="16" y="16" width="48" height="48" transform="rotate(45 40 40)"/>
+          <circle cx="40" cy="40" r="14"/>
+          <circle cx="40" cy="40" r="3.5"/>
+          <path d="M0 0L16 16M80 0L64 16M0 80L16 64M80 80L64 64"/>
+        </g>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#khatam)"/>
+  </svg>
+  <svg class="rosette r1" viewBox="0 0 400 400" focusable="false">
+    <g fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="160"/><circle cx="200" cy="200" r="60"/>
+      <rect x="70" y="70" width="260" height="260"/><rect x="70" y="70" width="260" height="260" transform="rotate(45 200 200)"/>
+      <rect x="110" y="110" width="180" height="180"/><rect x="110" y="110" width="180" height="180" transform="rotate(45 200 200)"/>
+    </g>
+  </svg>
+  <svg class="rosette r2" viewBox="0 0 400 400" focusable="false">
+    <g fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="150"/><circle cx="200" cy="200" r="50"/>
+      <rect x="70" y="70" width="260" height="260"/><rect x="70" y="70" width="260" height="260" transform="rotate(45 200 200)"/>
+      <rect x="120" y="120" width="160" height="160"/><rect x="120" y="120" width="160" height="160" transform="rotate(45 200 200)"/>
+    </g>
+  </svg>
+</div>
+
+<header class="hero" id="hero">
+  <svg class="lattice" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="stars" width="48" height="48" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="currentColor" stroke-width="1">
+          <rect x="10" y="10" width="28" height="28"/>
+          <rect x="10" y="10" width="28" height="28" transform="rotate(45 24 24)"/>
+        </g>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#stars)"/>
+  </svg>
+  <svg class="edge" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="diamonds" width="22" height="16" patternUnits="userSpaceOnUse">
+        <path d="M11 3L18 8L11 13L4 8Z" fill="currentColor" opacity=".85"/>
+      </pattern>
+    </defs>
+    <rect y="0" width="100%" height="1.5" fill="currentColor" opacity=".7"/>
+    <rect y="1.5" width="100%" height="14.5" fill="url(#diamonds)"/>
+  </svg>
+  <div class="tools">
+    <button id="soundBtn" type="button" aria-label="الصوت" aria-pressed="true"></button>
+    <button id="teacherBtn" class="tbtn" type="button" hidden>لوحة المعلم</button>
+    <button id="themeBtn" type="button" aria-label="الوضع الليلي"></button>
+  </div>
+  <div class="wrap">
+    <svg class="emblem" viewBox="0 0 200 200" role="img" aria-label="شعار حلقة أبو نايف البطران">
+      <defs>
+        <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#F6E3A1"/><stop offset=".5" stop-color="#C9A24A"/><stop offset="1" stop-color="#F0D683"/>
+        </linearGradient>
+        <radialGradient id="gDisc" cx=".5" cy=".38" r=".75">
+          <stop offset="0" stop-color="#16795F"/><stop offset="1" stop-color="#062A22"/>
+        </radialGradient>
+      </defs>
+      <circle cx="100" cy="100" r="97" fill="url(#gDisc)" stroke="url(#gGold)" stroke-width="4"/>
+      <circle class="e-ring" cx="100" cy="100" r="90"/>
+      <g class="e-band">
+        <path class="e-gold" d="M100 13.5L105 20L100 26.5L95 20Z" transform="rotate(0 100 100)"/>
+        <circle class="e-gold" cx="100" cy="20" r="1.7" transform="rotate(11.25 100 100)"/>
+        <path class="e-gold" d="M100 13.5L105 20L100 26.5L95 20Z" transform="rotate(22.5 100 100)"/>
+        <circle class="e-gold" cx="100" cy="20" r="1.7" transform="rotate(33.75 100 100)"/>
+        <path class="e-gold" d="M100 13.5L105 20L100 26.5L95 20Z" transform="rotate(45 100 100)"/>
+        <circle class="e-gold" cx="100" cy="20" r="1.7" transform="rotate(56.25 100 100)"/>
+        <path class="e-gold" d="M100 13.5L105 20L100 26.5L95 20Z" transform="rotate(67.5 100 100)"/>
+        <circle class="e-gold" cx="100" cy="20" r="1.7" transform="rotate(78.75 100 100)"/>
+        <path class="e-gold" d="M100 13.5L105 20L100 26.5L95 20Z" transform="rotate(90 100 100)"/>
+        <circle class="e-gold" cx="100" cy="20" r="1.7" transform="rotate(101.25 100 100)"/>
+        <path class="e-gold" d="M100 13.5L105 20L100 26.5L95 20Z" transform="rotate(112.5 100 100)"/>
+        <circle class="e-gold" cx="100" cy="20" r="1.7" transform="rotate(123.75 100 100)"/>
+        <path class="e-gold" d="M100 13.5L105 20L100 26.5L95 20Z" transform="rotate(135 100 100)"/>
+        <circle class="e-gold" cx="100" cy="20" r="1.7" transform="rotate(146.25 100 100)"/>
+        <path class="e-gold" d="M100 13.5L105 20L100 26.5L95 20Z" transform="rotate(157.5 100 100)"/>
+        <circle class="e-gold" cx="100" cy="20" r="1.7" transform="rotate(168.75 100 100)"/>
+        <path class="e-gold" d="M100 13.5L105 20L100 26.5L95 20Z" transform="rotate(180 100 100)"/>
+        <circle class="e-gold" cx="100" cy="20" r="1.7" transform="rotate(191.25 100 100)"/>
+        <path class="e-gold" d="M100 13.5L105 20L100 26.5L95 20Z" transform="rotate(202.5 100 100)"/>
+        <circle class="e-gold" cx="100" cy="20" r="1.7" transform="rotate(213.75 100 100)"/>
+        <path class="e-gold" d="M100 13.5L105 20L100 26.5L95 20Z" transform="rotate(225 100 100)"/>
+        <circle class="e-gold" cx="100" cy="20" r="1.7" transform="rotate(236.25 100 100)"/>
+        <path class="e-gold" d="M100 13.5L105 20L100 26.5L95 20Z" transform="rotate(247.5 100 100)"/>
+        <circle class="e-gold" cx="100" cy="20" r="1.7" transform="rotate(258.75 100 100)"/>
+        <path class="e-gold" d="M100 13.5L105 20L100 26.5L95 20Z" transform="rotate(270 100 100)"/>
+        <circle class="e-gold" cx="100" cy="20" r="1.7" transform="rotate(281.25 100 100)"/>
+        <path class="e-gold" d="M100 13.5L105 20L100 26.5L95 20Z" transform="rotate(292.5 100 100)"/>
+        <circle class="e-gold" cx="100" cy="20" r="1.7" transform="rotate(303.75 100 100)"/>
+        <path class="e-gold" d="M100 13.5L105 20L100 26.5L95 20Z" transform="rotate(315 100 100)"/>
+        <circle class="e-gold" cx="100" cy="20" r="1.7" transform="rotate(326.25 100 100)"/>
+        <path class="e-gold" d="M100 13.5L105 20L100 26.5L95 20Z" transform="rotate(337.5 100 100)"/>
+        <circle class="e-gold" cx="100" cy="20" r="1.7" transform="rotate(348.75 100 100)"/>
+      </g>
+      <circle cx="100" cy="100" r="70" fill="#04201A" opacity=".35"/>
+      <circle class="e-line" cx="100" cy="100" r="70"/>
+      <g class="e-text">
+        <path class="e-gold" d="M100 37L103.5 41.5L100 46L96.5 41.5Z"/>
+        <text class="e-t1" x="100" y="68" text-anchor="middle" direction="rtl">حلقة</text>
+        <path class="e-line" d="M66 78H93M107 78H134"/>
+        <path class="e-gold" d="M100 74.5L103.5 78L100 81.5L96.5 78Z"/>
+        <text class="e-t2" x="100" y="110" text-anchor="middle" direction="rtl">أبو نايف</text>
+        <text class="e-t2" x="100" y="140" text-anchor="middle" direction="rtl">البطران</text>
+        <path class="e-gold" d="M100 150L103 153.5L100 157L97 153.5Z"/>
+      </g>
+      <g class="e-mini">
+        <ellipse cx="100" cy="68" rx="9" ry="22" fill="url(#gGold)" transform="rotate(0 100 100)"/>
+        <ellipse cx="100" cy="68" rx="9" ry="22" fill="url(#gGold)" transform="rotate(45 100 100)"/>
+        <ellipse cx="100" cy="68" rx="9" ry="22" fill="url(#gGold)" transform="rotate(90 100 100)"/>
+        <ellipse cx="100" cy="68" rx="9" ry="22" fill="url(#gGold)" transform="rotate(135 100 100)"/>
+        <ellipse cx="100" cy="68" rx="9" ry="22" fill="url(#gGold)" transform="rotate(180 100 100)"/>
+        <ellipse cx="100" cy="68" rx="9" ry="22" fill="url(#gGold)" transform="rotate(225 100 100)"/>
+        <ellipse cx="100" cy="68" rx="9" ry="22" fill="url(#gGold)" transform="rotate(270 100 100)"/>
+        <ellipse cx="100" cy="68" rx="9" ry="22" fill="url(#gGold)" transform="rotate(315 100 100)"/>
+        <circle cx="100" cy="100" r="11" fill="#0A3F34"/>
+        <circle cx="100" cy="100" r="5" fill="url(#gGold)"/>
+      </g>
+    </svg>
+    <div class="txt">
+      <p class="eyebrow">اختبار فردي لطلاب الحلقة</p>
+      <h1>حلقة أبو نايف البطران</h1>
+      <svg class="orn" viewBox="0 0 210 16" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M0 8H86M124 8H210"/>
+          <rect x="99" y="3" width="10" height="10" transform="rotate(45 104 8)"/>
+          <rect x="101.5" y="5.5" width="5" height="5" transform="rotate(45 104 8)"/>
+        </g>
+        <circle cx="92" cy="8" r="1.8" fill="currentColor"/><circle cx="116" cy="8" r="1.8" fill="currentColor"/>
+      </svg>
+      <p class="sub">راجع حفظك، ثم اختبر نفسك</p>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<main>
+
+  <section id="s-name" class="screen">
+    <form id="nameForm" class="card-box" novalidate>
+      <h2 class="script">أهلاً بك يا طالب العلم</h2>
+      <label class="lbl" for="nameIn">اكتب اسمك قبل ما نبدأ</label>
+      <input id="nameIn" type="text" maxlength="40" autocomplete="name" placeholder="مثال: عبدالله محمد">
+      <p class="err" id="nameErr" role="alert"></p>
+      <div class="row"><button class="primary" type="submit">متابعة</button></div>
+    </form>
+  </section>
+
+  <section id="s-home" class="screen" hidden>
+    <div class="card-box">
+      <div class="row between">
+        <h2 class="script">أهلاً بك يا <span id="who"></span></h2>
+        <button class="ghost" id="changeName" type="button">غيّر الاسم</button>
+      </div>
+    </div>
+
+    <div class="card-box">
+      <h2><span class="step">١</span>اختر الجزء</h2>
+      <div class="juz" id="juz" role="group" aria-label="الأجزاء"></div>
+      <p class="muted">الأجزاء اللي فيها سور قليلة نكمّلها بالسور اللي بعدها عشان يصير فيها ترتيب.</p>
+      <h3>أو اختر نطاق من السور</h3>
+      <div class="chips" id="presets" role="group" aria-label="نطاق السور"></div>
+      <div class="row" id="customBox" hidden><span>من سورة</span><select class="sel" id="cFrom" aria-label="من سورة"></select><span>إلى سورة</span><select class="sel" id="cTo" aria-label="إلى سورة"></select></div>
+      <p class="info" id="rangeInfo"></p>
+    </div>
+
+    <div class="card-box">
+      <h2><span class="step">٢</span>اختر طريقة الاختبار</h2>
+      <div class="modes" id="modes" role="group" aria-label="طريقة الاختبار">
+        <button class="mode" type="button" data-mode="order" aria-pressed="true">رتّب السور<span>تظهر مخلوطة وتضغطها بالترتيب الصحيح</span></button>
+        <button class="mode" type="button" data-mode="next" aria-pressed="false">ما التي قبلها وبعدها؟<span>أسئلة بخيارات (٣ أو ٤) وعددها تختاره</span></button>
+        <button class="mode" type="button" data-mode="combo" aria-pressed="false">ترتيب ثم قبل وبعد<span>ترتّب السور أول، وبعدها أسئلة عليها</span></button>
+        <button class="mode" type="button" data-mode="study" aria-pressed="false">مراجعة فقط<span>الترتيب مع عدد الآيات بدون اختبار</span></button>
+      </div>
+      <div class="sub-opts" id="qOpts" hidden>
+        <h3>عدد الأسئلة (قبل وبعد)</h3><div class="chips" id="qCountChips" role="group" aria-label="عدد الأسئلة"></div>
+        <h3>عدد الخيارات في كل سؤال</h3><div class="chips" id="qChoiceChips" role="group" aria-label="عدد الخيارات"></div>
+      </div>
+      <label class="check" id="prevRow"><input type="checkbox" id="prev" checked> أراجع الترتيب أول، وبعدين يبدأ الاختبار (شيله وتبدأ مباشرة)</label>
+      <div class="row"><button class="primary" id="go" type="button">ابدأ</button></div>
+    </div>
+
+    <div class="card-box" id="histBox" hidden>
+      <div class="row between">
+        <h2>محاولاتي</h2>
+        <span class="muted" id="bestLine"></span>
+      </div>
+      <ul class="hist" id="hist"></ul>
+    </div>
+  </section>
+
+  <section id="s-study" class="screen" hidden>
+    <div class="card-box">
+      <div class="row between">
+        <h2 id="studyTitle">الترتيب الصحيح</h2>
+        <span class="muted" id="studyCount"></span>
+      </div>
+      <div id="studyGrid" class="grid"></div>
+      <div class="row">
+        <button class="primary" id="ready" type="button">جاهز، اختبرني</button>
+        <button id="studyBack" type="button" class="ghost">رجوع</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-order" class="screen" hidden>
+    <div class="card-box">
+      <div class="row between">
+        <h2>رتّب السور</h2>
+        <div class="stats"><span>الزمن <b id="clock">٠٠:٠٠</b></span><span>الأخطاء <b id="mis">٠</b></span><span>التلميحات <b id="hints">٠</b></span></div>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+      <p id="msg" class="msg" role="status" aria-live="polite"></p>
+      <div id="slots" class="grid"></div>
+      <div class="row"><button id="hintBtn" type="button">تلميح</button><span class="muted">يوريك السورة الجاية، ويُحسب نص خطأ</span></div>
+    </div>
+    <div class="card-box"><div id="pool" class="grid pool"></div></div>
+  </section>
+
+  <section id="s-quiz" class="screen" hidden>
+    <div class="card-box">
+      <div class="row between">
+        <h2>قبل وبعد</h2>
+        <div class="stats"><span>الزمن <b id="qclock">٠٠:٠٠</b></span><span>الصحيح <b id="qok">٠</b></span></div>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="qprog"></i></div>
+      <div class="q">
+        <span class="num" id="qnum"></span>
+        <span class="ask" id="qask"></span>
+        <span class="big" id="qname"></span>
+      </div>
+      <div class="opts" id="opts"></div>
+      <p id="qmsg" class="msg" role="status" aria-live="polite"></p>
+      <div class="row"><button class="primary" id="qnext" type="button" hidden>التالي</button></div>
+    </div>
+  </section>
+
+  <section id="s-teacher" class="screen" hidden>
+    <div class="card-box">
+      <div class="row between"><h2>محاولات الطلاب</h2><button class="ghost" id="tBack" type="button">رجوع</button></div>
+      <p class="muted" id="tInfo">جارٍ التحميل...</p>
+      <div id="tList" style="display:flex;flex-direction:column;gap:10px"></div>
+    </div>
+  </section>
+
+  <section id="s-res" class="screen" hidden>
+    <div class="card-box result" id="card">
+      <span class="tag">بطاقة النتيجة</span>
+      <p class="cheer" id="rCheer"></p>
+      <div class="who" id="rWho"></div>
+      <div class="ring">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="track" cx="60" cy="60" r="52" fill="none" stroke-width="9"/>
+          <circle class="val" id="ringVal" cx="60" cy="60" r="52" fill="none" stroke-width="9" stroke-dasharray="326.73" stroke-dashoffset="326.73"/>
+        </svg>
+        <div class="score"><span><span id="rScore">٠</span><small>٪</small></span></div>
+      </div>
+      <div class="grade" id="rGrade"></div>
+      <div class="timebox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg>
+        <span class="tl">الزمن</span><b id="rTime"></b>
+      </div>
+      <p id="rText" class="muted"></p>
+      <div class="facts" id="facts"></div>
+      <div class="weak" id="weak" hidden>
+        <h3>سور تحتاج مراجعة</h3>
+        <div class="chips" id="weakChips"></div>
+      </div>
+      <p class="sendnote" id="sendNote"></p>
+      <p class="muted" style="font-size:.85rem">تدريب ذاتي لطلاب حلقة أبو نايف البطران، وليس اختباراً رسمياً من الحلقة.</p>
+    </div>
+    <div class="row">
+      <button class="primary" id="retry" type="button">اختبار ثاني</button>
+      <button id="review" type="button">راجع الترتيب</button>
+      <button id="wa" type="button" hidden>أرسل للمعلم (واتساب)</button>
+      <button id="copy" type="button">انسخ النتيجة</button>
+      <button id="home" type="button" class="ghost">الرئيسية</button>
+    </div>
+    <textarea class="copybox" id="copyBox" readonly hidden aria-label="نص النتيجة"></textarea>
+  </section>
+
+</main>
+
+<footer class="dua">
+  <svg class="divider" viewBox="0 0 240 20" aria-hidden="true" focusable="false">
+    <g fill="none" stroke="currentColor" stroke-width="1.2">
+      <path d="M0 10H98M142 10H240"/>
+      <rect x="115" y="5" width="10" height="10"/>
+      <rect x="115" y="5" width="10" height="10" transform="rotate(45 120 10)"/>
+    </g>
+  </svg>
+  <p class="ayah">&#xFD3F; رَبِّ زِدْنِي عِلْمًا &#xFD3E;</p>
+  <p class="ref">سورة طه، الآية ١١٤</p>
+  <p class="text">اللَّهُمَّ اجْعَلِ الْقُرْآنَ الْعَظِيمَ رَبِيعَ قُلُوبِنَا، وَنُورَ صُدُورِنَا، وَجَلَاءَ أَحْزَانِنَا، وَذَهَابَ هُمُومِنَا</p>
+  <div class="sign">
+    <span class="lead"><i></i>إعداد معلّم الحلقة<i></i></span>
+    <div class="namerow"><i class="ln"></i><span class="teacher">أبو نايف البطران</span><i class="ln"></i></div>
+    <svg class="flourish" viewBox="0 0 300 22" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="fade" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stop-color="currentColor" stop-opacity="0"/>
+          <stop offset=".5" stop-color="currentColor"/>
+          <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M0 11H300" stroke="url(#fade)" stroke-width="1.4" fill="none"/>
+      <g fill="none" stroke="currentColor" stroke-width="1.2">
+        <rect x="144" y="5" width="12" height="12" transform="rotate(45 150 11)"/>
+        <rect x="146.5" y="7.5" width="7" height="7" transform="rotate(45 150 11)"/>
+      </g>
+      <circle cx="122" cy="11" r="2" fill="currentColor"/>
+      <circle cx="178" cy="11" r="2" fill="currentColor"/>
+    </svg>
+  </div>
+</footer>
+</div>
+
+<div class="cel" id="cel" hidden><div id="celBox"></div></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+</div>
+
+<script>
+(function(){
+  var NAMES = ["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
+  var AYAHS = [7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+  var PRESETS = [
+    {label:"١ – ٣٠", from:1, to:30},
+    {label:"٣١ – ٦٠", from:31, to:60},
+    {label:"٦١ – ٩٠", from:61, to:90},
+    {label:"٨٥ – ١١٤ (آخر ٣٠)", from:85, to:114},
+    {label:"المصحف كامل", from:1, to:114},
+    {label:"١ – ١٠", from:1, to:10},{label:"١١ – ٢٠", from:11, to:20},{label:"٢١ – ٣٠", from:21, to:30},
+    {label:"٣١ – ٤٠", from:31, to:40},{label:"٤١ – ٥٠", from:41, to:50},{label:"٥١ – ٦٠", from:51, to:60},
+    {label:"٦١ – ٧٠", from:61, to:70},{label:"٧١ – ٨٠", from:71, to:80},{label:"٨١ – ٩٠", from:81, to:90},
+    {label:"٩١ – ١٠٠", from:91, to:100},{label:"١٠١ – ١١٤", from:101, to:114},
+    {label:"آخر ٢٠ سورة", from:95, to:114},{label:"آخر ١٠ سور", from:105, to:114},
+    {label:"السبع الطوال", from:2, to:9},{label:"المفصّل", from:49, to:114},
+    {label:"نطاق مخصص", from:1, to:10, custom:true}
+  ];
+  /* السور اللي تظهر في كل جزء (تشمل السورة اللي تبدأ أو تنتهي في نص الجزء) */
+  var JUZ = [[1,2],[2,2],[2,3],[3,4],[4,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,11],[11,12],[12,14],[15,16],[17,18],[18,20],[21,22],[23,25],[25,27],[27,29],[29,33],[33,36],[36,39],[39,41],[41,45],[46,51],[51,57],[58,66],[67,77],[78,114]];
+  var MINSURAHS = 5;
+  var OPTS = PRESETS.map(function(p){ return {label:p.label, from:p.from, to:p.to, key:"r" + p.from + "_" + p.to, custom:p.custom}; });
+  JUZ.forEach(function(j, i){
+    var f = j[0], t = j[1], ext = false;
+    while (t - f + 1 < MINSURAHS){ if (t < 114) t++; else f--; ext = true; }
+    OPTS.push({label:"جزء " + ar(i + 1) + (i === 29 ? " (عمّ)" : ""), juz:i + 1, from:f, to:t, bf:j[0], bt:j[1], ext:ext, key:"j" + (i + 1)});
+  });
+
+  var $ = function(id){ return document.getElementById(id); };
+  var student = "", cur = OPTS.length - 1, mode = "order", fromStudy = false;
+  var qCount = 20, qChoices = 4, combo = false, partOrder = null, wrongLog = {}, qWrongs = [], sendState = "";
+  var items = [], pos = 0, miss = 0, hints = 0, weak = {}, t0 = 0, tick = null;
+  var qs = [], qi = 0, qok = 0, answered = false, lastResult = null;
+
+  function ar(n){ return String(n).replace(/\d/g, function(d){ return "٠١٢٣٤٥٦٧٨٩".charAt(d); }); }
+  function shuffle(a){
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function load(k, d){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }
+  function save(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+  function fmtTime(s){ var m = Math.floor(s / 60), r = s % 60; return ar((m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r); }
+  function fmtDate(ts){
+    try { return new Date(ts).toLocaleDateString("ar-SA-u-ca-gregory", {day:"numeric", month:"long", year:"numeric"}); }
+    catch(e){ return new Date(ts).toLocaleDateString(); }
+  }
+  function fmtHijri(ts){
+    try {
+      var t = new Date(ts).toLocaleDateString("ar-SA-u-ca-islamic-umalqura", {day:"numeric", month:"long", year:"numeric"});
+      return t.indexOf("هـ") === -1 ? t + " هـ" : t;
+    } catch(e){ return ""; }
+  }
+  function fmtShort(ts){
+    try { return new Date(ts).toLocaleDateString("ar-SA", {day:"numeric", month:"short"}); }
+    catch(e){ return ""; }
+  }
+  function ayahWord(n){ return ar(n) + (n >= 3 && n <= 10 ? " آيات" : " آية"); }
+  function reduceMotion(){ return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
+
+  /* ---------- sound: short plain tones, no music ---------- */
+  var AC = null, soundOn = load("halaqaSound", true) !== false;
+  function actx(){
+    if (!AC){ try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){ AC = null; } }
+    if (AC && AC.state === "suspended"){ try { AC.resume(); } catch(e){} }
+    return AC;
+  }
+  function tone(freq, start, dur, type, vol){
+    if (!soundOn) return;
+    var a = actx(); if (!a) return;
+    try {
+      var o = a.createOscillator(), g = a.createGain(), t = a.currentTime + start;
+      o.type = type || "sine"; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol || .12, t + .02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + .05);
+    } catch(e){}
+  }
+  var SFX = {
+    ok:function(){ tone(660, 0, .12, "sine", .1); tone(880, .07, .16, "sine", .09); },
+    bad:function(){ tone(190, 0, .2, "triangle", .13); },
+    win:function(){ [523.25, 659.25, 783.99, 1046.5].forEach(function(f, i){ tone(f, i * .12, .5, "triangle", .12); }); },
+    soft:function(){ tone(392, 0, .3, "sine", .1); tone(523.25, .16, .45, "sine", .1); }
+  };
+  document.addEventListener("pointerdown", function(){ actx(); }, {once:true});
+  var SPK_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
+  var SPK_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
+  function setSoundIcon(){
+    var b = $("soundBtn");
+    b.innerHTML = soundOn ? SPK_ON : SPK_OFF;
+    b.setAttribute("aria-pressed", soundOn ? "true" : "false");
+    b.setAttribute("aria-label", soundOn ? "الصوت شغّال، اضغط للكتم" : "الصوت مكتوم، اضغط للتشغيل");
+  }
+  $("soundBtn").addEventListener("click", function(){
+    soundOn = !soundOn; save("halaqaSound", soundOn); setSoundIcon();
+    if (soundOn) SFX.ok();
+  });
+  setSoundIcon();
+
+  /* ---------- confetti ---------- */
+  var confRaf = 0;
+  function stopConfetti(){
+    if (confRaf){ cancelAnimationFrame(confRaf); confRaf = 0; }
+    var cv = $("confetti"), c = cv.getContext && cv.getContext("2d");
+    if (c){ c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); }
+  }
+  function confetti(n){
+    stopConfetti();
+    var cv = $("confetti"), c = cv.getContext("2d"), dpr = Math.min(2, window.devicePixelRatio || 1);
+    var W = window.innerWidth, H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px";
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var cols = ["#DDBB63", "#C9A24A", "#3FBF9F", "#0A5C4A", "#F6F1DC", "#52C98D"], ps = [], i, s, p;
+    for (i = 0; i < n; i++){
+      s = i % 3;
+      p = {w:6 + Math.random() * 6, h:8 + Math.random() * 8, r:Math.random() * 6.28, vr:(Math.random() - .5) * .3, col:cols[i % cols.length], wait:0};
+      if (s === 0){ p.x = Math.random() * W; p.y = -20 - Math.random() * H * .5; p.vx = (Math.random() - .5) * 2; p.vy = 1.5 + Math.random() * 2.5; }
+      else if (s === 1){ p.x = 0; p.y = H * .78; p.vx = 5 + Math.random() * 7; p.vy = -(9 + Math.random() * 8); p.wait = Math.random() * 10; }
+      else { p.x = W; p.y = H * .78; p.vx = -(5 + Math.random() * 7); p.vy = -(9 + Math.random() * 8); p.wait = Math.random() * 10; }
+      ps.push(p);
+    }
+    var st = Date.now();
+    (function frame(){
+      c.clearRect(0, 0, W, H);
+      var alive = 0;
+      for (var k = 0; k < ps.length; k++){
+        var q = ps[k];
+        if (q.wait > 0){ q.wait--; alive++; continue; }
+        q.vy += .16; q.vx *= .992; q.x += q.vx; q.y += q.vy; q.r += q.vr;
+        if (q.y < H + 30){
+          alive++;
+          c.save(); c.translate(q.x, q.y); c.rotate(q.r); c.fillStyle = q.col; c.fillRect(-q.w / 2, -q.h / 2, q.w, q.h); c.restore();
+        }
+      }
+      if (alive && Date.now() - st < 6500) confRaf = requestAnimationFrame(frame);
+      else { c.clearRect(0, 0, W, H); confRaf = 0; }
+    })();
+  }
+  function showCel(r){
+    var c = $("cel"), bx = $("celBox"); bx.innerHTML = "";
+    var b = document.createElement("b"); b.textContent = r.score >= 85 ? "ما شاء الله يا " + r.name : r.score >= 50 ? "أحسنت يا " + r.name : "بالتوفيق يا " + r.name;
+    var sp = document.createElement("span"); sp.textContent = ar(r.score) + "٪ · " + r.grade;
+    bx.appendChild(b); bx.appendChild(sp); c.hidden = false;
+    setTimeout(function(){ c.hidden = true; }, 4200);
+  }
+  function celebrate(score){
+    if (score >= 70) SFX.win(); else SFX.soft();
+    if (reduceMotion() || score < 30) return;
+    confetti(score >= 85 ? 220 : score >= 50 ? 130 : 60);
+  }
+
+  var SCREENS = ["s-name","s-home","s-study","s-order","s-quiz","s-res","s-teacher"];
+  function show(id){
+    SCREENS.forEach(function(s){ $(s).hidden = (s !== id); });
+    $("hero").classList.toggle("compact", id !== "s-name" && id !== "s-home");
+    stopClock(); stopConfetti(); $("cel").hidden = true;
+    window.scrollTo(0, 0);
+  }
+  function startClock(el){
+    t0 = Date.now(); stopClock();
+    el.textContent = fmtTime(0);
+    tick = setInterval(function(){ el.textContent = fmtTime(Math.floor((Date.now() - t0) / 1000)); }, 1000);
+  }
+  function stopClock(){ if (tick){ clearInterval(tick); tick = null; } }
+  function elapsed(){ return Math.max(1, Math.round((Date.now() - t0) / 1000)); }
+
+  function range(){
+    var p = OPTS[cur], a = [];
+    for (var n = p.from; n <= p.to; n++) a.push(n);
+    return a;
+  }
+
+  function card(num, name, extra, cls){
+    var el = document.createElement(cls === "btn" ? "button" : "div");
+    if (cls === "btn") el.type = "button";
+    el.className = "card" + (cls && cls !== "btn" ? " " + cls : "");
+    if (name) el.appendChild(document.createTextNode(name));
+    if (extra){ var s = document.createElement("small"); s.textContent = extra; el.appendChild(s); }
+    if (num){ var n = document.createElement("span"); n.className = "n"; n.textContent = ar(num); el.appendChild(n); }
+    return el;
+  }
+
+  /* ---------- name ---------- */
+  $("nameForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var v = $("nameIn").value.replace(/\s+/g, " ").trim();
+    if (v.length < 2){ $("nameErr").textContent = "اكتب اسمك (حرفين على الأقل) عشان يظهر في نتيجتك."; $("nameIn").focus(); return; }
+    $("nameErr").textContent = "";
+    student = v; save("halaqaName", v);
+    renderHome(); show("s-home");
+  });
+  $("changeName").addEventListener("click", function(){
+    $("nameIn").value = student; show("s-name"); $("nameIn").focus();
+  });
+
+  /* ---------- home ---------- */
+  function namesOf(f, t){
+    var a = []; for (var n = f; n <= t; n++) a.push(NAMES[n - 1]); return a.join("، ");
+  }
+  function renderHome(){
+    $("who").textContent = student;
+    var p = OPTS[cur], count = p.to - p.from + 1;
+    var box = $("presets"), jbox = $("juz"); box.innerHTML = ""; jbox.innerHTML = "";
+    OPTS.forEach(function(pr, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip" + (pr.juz === 30 ? " amma" : "");
+      b.textContent = pr.juz ? (pr.juz === 30 ? "٣٠ عمّ" : ar(pr.juz)) : pr.label;
+      b.setAttribute("aria-label", pr.label);
+      b.setAttribute("aria-pressed", i === cur ? "true" : "false");
+      b.addEventListener("click", function(){ cur = i; renderHome(); });
+      (pr.juz ? jbox : box).appendChild(b);
+    });
+    var info = $("rangeInfo");
+    info.innerHTML = "";
+    if (p.ext){
+      var bc = p.bt - p.bf + 1;
+      var what = bc === 1 ? "سورة واحدة فقط (" : (bc === 2 ? "سورتين فقط (" : ar(bc) + " سور فقط (");
+      info.appendChild(document.createTextNode("الجزء " + ar(p.juz) + " فيه " + what + namesOf(p.bf, p.bt) + ")، فكمّلناه بالسور اللي بعده: من سورة " + NAMES[p.from - 1] + " إلى سورة " + NAMES[p.to - 1] + " (" + ar(count) + " سور)."));
+    } else {
+      info.appendChild(document.createTextNode((p.juz ? "الجزء " + ar(p.juz) + ": " : "") + "من سورة "));
+      var b1 = document.createElement("b"); b1.textContent = NAMES[p.from - 1]; info.appendChild(b1);
+      info.appendChild(document.createTextNode(" إلى سورة "));
+      var b2 = document.createElement("b"); b2.textContent = NAMES[p.to - 1]; info.appendChild(b2);
+      info.appendChild(document.createTextNode(" (" + ar(count) + " سورة)."));
+    }
+
+    $("customBox").hidden = !p.custom;
+    if (p.custom && !$("cFrom").options.length){
+      [$("cFrom"), $("cTo")].forEach(function(sel){ NAMES.forEach(function(nm, k){ var o = document.createElement("option"); o.value = k + 1; o.textContent = ar(k + 1) + ". " + nm; sel.appendChild(o); }); });
+    }
+    if (p.custom){ $("cFrom").value = p.from; $("cTo").value = p.to; }
+    var hasQ = mode === "next" || mode === "combo", n = p.to - p.from + 1, pool = 2 * (n - 1);
+    $("qOpts").hidden = !hasQ;
+    if (hasQ){
+      var cc = $("qCountChips"); cc.innerHTML = "";
+      var counts = [10, 20, 30, 50, 100].filter(function(x){ return x < pool; }); counts.push(0);
+      counts.forEach(function(x){
+        var b = document.createElement("button"); b.type = "button"; b.className = "chip";
+        b.textContent = x ? ar(x) : "الكل (" + ar(pool) + ")";
+        b.setAttribute("aria-pressed", (x === qCount || (x && qCount >= pool && false)) ? "true" : "false");
+        b.addEventListener("click", function(){ qCount = x; renderHome(); }); cc.appendChild(b);
+      });
+      if (!counts.some(function(x){ return x === qCount; })){ qCount = 0; cc.lastChild.setAttribute("aria-pressed", "true"); }
+      var ch = $("qChoiceChips"); ch.innerHTML = "";
+      [3, 4].forEach(function(x){
+        var b = document.createElement("button"); b.type = "button"; b.className = "chip";
+        b.textContent = ar(x) + " خيارات"; b.setAttribute("aria-pressed", x === qChoices ? "true" : "false");
+        b.addEventListener("click", function(){ qChoices = x; renderHome(); }); ch.appendChild(b);
+      });
+    }
+    var ms = $("modes").children;
+    for (var i = 0; i < ms.length; i++) ms[i].setAttribute("aria-pressed", ms[i].dataset.mode === mode ? "true" : "false");
+    $("prevRow").hidden = (mode === "study");
+    $("go").textContent = mode === "study" ? "ابدأ المراجعة" : "ابدأ الاختبار";
+    $("go").disabled = false;
+    renderHistory();
+  }
+  function custom(){
+    var f = +$("cFrom").value, t = +$("cTo").value; if (f > t){ var x = f; f = t; t = x; }
+    if (t - f + 1 < 5) t = Math.min(114, f + 4), f = Math.max(1, t - 4);
+    OPTS[cur].from = f; OPTS[cur].to = t; renderHome();
+  }
+  $("cFrom").addEventListener("change", custom); $("cTo").addEventListener("change", custom);
+  $("modes").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("button[data-mode]") : null;
+    if (b){ mode = b.dataset.mode; renderHome(); }
+  });
+
+  function history(){ return load("halaqaHistory", []); }
+  var MODE_NAME = {order:"ترتيب", next:"قبل وبعد", combo:"ترتيب + قبل وبعد"};
+  function renderHistory(){
+    var mine = history().filter(function(h){ return h.name === student; });
+    $("histBox").hidden = mine.length === 0;
+    if (!mine.length) return;
+    var best = Math.max.apply(null, mine.map(function(h){ return h.score; }));
+    $("bestLine").textContent = "أعلى درجة: " + ar(best) + "٪";
+    var ul = $("hist"); ul.innerHTML = "";
+    mine.slice(-5).reverse().forEach(function(h){
+      var li = document.createElement("li");
+      var a = document.createElement("span"); a.textContent = fmtShort(h.ts) + " · " + h.label + " · " + (MODE_NAME[h.mode] || "");
+      var b = document.createElement("b"); b.textContent = ar(h.score) + "٪";
+      li.appendChild(a); li.appendChild(b); ul.appendChild(li);
+    });
+  }
+
+  $("go").addEventListener("click", function(){
+    if (mode === "study"){ openStudy(false); }
+    else if ($("prev").checked){ openStudy(true); }
+    else begin();
+  });
+  function begin(){ combo = mode === "combo"; if (mode === "order" || combo) startOrder(); else startQuiz(); }
+
+  /* ---------- study ---------- */
+  function openStudy(thenTest){
+    fromStudy = thenTest;
+    var g = $("studyGrid"); g.innerHTML = "";
+    var r = range();
+    r.forEach(function(n){ g.appendChild(card(n, NAMES[n - 1], ayahWord(AYAHS[n - 1]))); });
+    $("studyCount").textContent = ar(r.length) + " سورة";
+    $("studyTitle").textContent = "الترتيب الصحيح";
+    $("ready").textContent = thenTest ? "جاهز، اختبرني" : "رجوع للرئيسية";
+    $("studyBack").hidden = !thenTest;
+    show("s-study");
+  }
+  $("ready").addEventListener("click", function(){
+    if (fromStudy) begin(); else { renderHome(); show("s-home"); }
+  });
+  $("studyBack").addEventListener("click", function(){ renderHome(); show("s-home"); });
+
+  /* ---------- order test ---------- */
+  function startOrder(){
+    items = range(); pos = 0; miss = 0; hints = 0; weak = {}; wrongLog = {};
+    var slots = $("slots"), pool = $("pool");
+    slots.innerHTML = ""; pool.innerHTML = "";
+    items.forEach(function(n){ slots.appendChild(card(n, "", "", "slot empty")); });
+    var order = shuffle(items), guard = 0;
+    while (order.join() === items.join() && guard++ < 20) order = shuffle(items);
+    order.forEach(function(n){
+      var b = card(null, NAMES[n - 1], "", "btn");
+      b.dataset.n = n;
+      b.addEventListener("click", function(){ pick(b, n); });
+      pool.appendChild(b);
+    });
+    updateStats(); setMsg("اضغط السورة الأولى، بعدها الثانية، وهكذا.", "");
+    show("s-order"); startClock($("clock"));
+  }
+  function updateStats(){
+    $("mis").textContent = ar(miss); $("hints").textContent = ar(hints);
+    $("prog").style.width = (pos / items.length * 100) + "%";
+  }
+  function setMsg(t, c){ var m = $("msg"); m.textContent = t; m.className = "msg" + (c ? " " + c : ""); }
+  function poolBtn(n){
+    var btns = $("pool").children;
+    for (var i = 0; i < btns.length; i++) if (btns[i].dataset.n === String(n)) return btns[i];
+    return null;
+  }
+  function pick(btn, n){
+    if (btn.classList.contains("used")) return;
+    if (n === items[pos]){
+      var slot = $("slots").children[pos];
+      slot.className = "card slot filled";
+      slot.insertBefore(document.createTextNode(NAMES[n - 1]), slot.firstChild);
+      btn.classList.add("used"); btn.disabled = true;
+      pos++; updateStats(); setMsg("صح", "good");
+      if (pos === items.length) finishOrder(); else SFX.ok();
+    } else {
+      miss++; weak[items[pos]] = (weak[items[pos]] || 0) + 1; (wrongLog[items[pos]] = wrongLog[items[pos]] || []).push(n); updateStats();
+      btn.classList.remove("wrong"); void btn.offsetWidth; btn.classList.add("wrong");
+      setTimeout(function(){ btn.classList.remove("wrong"); }, 400);
+      setMsg("غلط، هذي مو السورة رقم " + ar(items[pos]), "bad");
+      SFX.bad();
+    }
+  }
+  $("hintBtn").addEventListener("click", function(){
+    if (pos >= items.length) return;
+    hints++; var n = items[pos]; weak[n] = (weak[n] || 0) + 1;
+    setMsg("السورة رقم " + ar(n) + " هي " + NAMES[n - 1], "");
+    var b = poolBtn(n);
+    if (b){ b.classList.add("glow"); setTimeout(function(){ b.classList.remove("glow"); }, 1200); }
+    updateStats();
+  });
+  function finishOrder(){
+    var n = items.length, acc = n / (n + miss + hints * 0.5);
+    var r = {mode:"order", score:Math.round(acc * 100), miss:miss, hints:hints, total:n, time:elapsed(), weak:Object.keys(weak).map(Number).sort(function(a, b){ return a - b; }),
+      wrongs:Object.keys(wrongLog).map(function(k){ return {e:+k, p:wrongLog[k].slice(0, 5)}; })};
+    if (combo){ partOrder = r; startQuiz(); } else result(r);
+  }
+
+  /* ---------- before/after quiz ---------- */
+  function startQuiz(){
+    items = range(); qs = []; qi = 0; qok = 0; weak = {}; qWrongs = [];
+    var n = items.length, pool = [], i, ch = Math.max(3, Math.min(qChoices, n));
+    for (i = 0; i < n; i++){ if (i < n - 1) pool.push([i, "after"]); if (i > 0) pool.push([i, "before"]); }
+    pool = shuffle(pool);
+    var qn = qCount ? Math.min(qCount, pool.length) : pool.length;
+    pool.slice(0, qn).forEach(function(pq){
+      var i = pq[0], dir = pq[1], correct = dir === "after" ? items[i + 1] : items[i - 1];
+      var others = shuffle(items.filter(function(x){ return x !== items[i] && x !== correct; })).slice(0, ch - 1);
+      qs.push({base:items[i], dir:dir, correct:correct, opts:shuffle(others.concat([correct]))});
+    });
+    show("s-quiz"); startClock($("qclock")); renderQ();
+  }
+  function renderQ(){
+    var q = qs[qi]; answered = false;
+    $("qnum").textContent = "سؤال " + ar(qi + 1) + " من " + ar(qs.length);
+    $("qask").textContent = q.dir === "after" ? "ما السورة التي تأتي بعد سورة" : "ما السورة التي تأتي قبل سورة";
+    $("qname").textContent = NAMES[q.base - 1];
+    $("qok").textContent = ar(qok);
+    $("qprog").style.width = (qi / qs.length * 100) + "%";
+    $("qmsg").textContent = ""; $("qmsg").className = "msg";
+    $("qnext").hidden = true;
+    var box = $("opts"); box.innerHTML = "";
+    q.opts.forEach(function(n){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt"; b.textContent = NAMES[n - 1]; b.dataset.n = n;
+      b.addEventListener("click", function(){ answer(b, n); });
+      box.appendChild(b);
+    });
+  }
+  function answer(btn, n){
+    if (answered) return; answered = true;
+    var q = qs[qi], ok = n === q.correct;
+    var all = $("opts").children;
+    for (var i = 0; i < all.length; i++){
+      all[i].disabled = true;
+      if (all[i].dataset.n === String(q.correct)) all[i].classList.add("ok");
+    }
+    if (ok){ qok++; $("qmsg").textContent = "صح"; $("qmsg").className = "msg good"; SFX.ok(); }
+    else {
+      btn.classList.add("no"); weak[q.base] = 1; qWrongs.push({b:q.base, d:q.dir === "after" ? 1 : 0, c:q.correct, x:n});
+      $("qmsg").textContent = "الصحيح: " + NAMES[q.correct - 1] + " (رقم " + ar(q.correct) + ")"; $("qmsg").className = "msg bad";
+      SFX.bad();
+    }
+    $("qok").textContent = ar(qok);
+    $("qprog").style.width = ((qi + 1) / qs.length * 100) + "%";
+    var nx = $("qnext"); nx.hidden = false; nx.textContent = qi === qs.length - 1 ? "اعرض النتيجة" : "التالي"; nx.focus();
+  }
+  $("qnext").addEventListener("click", function(){
+    if (qi < qs.length - 1){ qi++; renderQ(); }
+    else {
+      var total = qs.length;
+      var r = {mode:"next", score:Math.round(qok / total * 100), miss:total - qok, hints:0, total:total, correct:qok, time:elapsed(), choices:qs[0].opts.length, wrongs:qWrongs, weak:Object.keys(weak).map(Number).sort(function(a, b){ return a - b; })};
+      if (combo && partOrder){
+        var o = partOrder, w = {}; o.weak.concat(r.weak).forEach(function(k){ w[k] = 1; });
+        r = {mode:"combo", score:Math.round((o.score + r.score) / 2), miss:o.miss + r.miss, hints:o.hints, total:o.total, correct:r.correct, qtotal:r.total, time:o.time + r.time, choices:r.choices,
+          wrongs:o.wrongs, qwrongs:r.wrongs, weak:Object.keys(w).map(Number).sort(function(a, b){ return a - b; })};
+        partOrder = null;
+      }
+      result(r);
+    }
+  });
+
+  /* ---------- result ---------- */
+  function grade(s){
+    return s >= 95 ? "ممتاز" : s >= 85 ? "جيد جدًا" : s >= 70 ? "جيد" : s >= 50 ? "مقبول" : "يحتاج مراجعة";
+  }
+  function cheer(s){
+    return s >= 95 ? "ما شاء الله، أحسنت!" : s >= 85 ? "أحسنت، مستواك قوي" : s >= 70 ? "جيد، كمّل وراجع شوي" : s >= 50 ? "بداية طيبة، راجع وأعد المحاولة" : "لا بأس، راجع الترتيب وجرّب مرة ثانية";
+  }
+  function fact(label, value){
+    var d = document.createElement("div"); d.className = "fact";
+    var s = document.createElement("span"); s.textContent = label;
+    var b = document.createElement("b"); b.textContent = value;
+    d.appendChild(s); d.appendChild(b); return d;
+  }
+  function result(r){
+    var p = OPTS[cur], ts = Date.now();
+    r.name = student; r.ts = ts; r.label = (p.custom ? "من " + NAMES[p.from - 1] + " إلى " + NAMES[p.to - 1] : p.label); r.grade = grade(r.score);
+    lastResult = r;
+    var h = history(); h.push({name:student, ts:ts, label:r.label, mode:r.mode, score:r.score, time:r.time, miss:r.miss, hints:r.hints, total:r.total, correct:r.correct, qtotal:r.qtotal, choices:r.choices, wrongs:r.wrongs, qwrongs:r.qwrongs});
+    save("halaqaHistory", h.slice(-40));
+    sendToTeacher();
+
+    $("rWho").textContent = student;
+    $("rCheer").textContent = cheer(r.score);
+    $("rGrade").textContent = r.grade;
+    $("rTime").textContent = fmtTime(r.time);
+    $("rText").textContent = r.mode === "order"
+      ? (r.miss + r.hints === 0 ? "رتبت " + ar(r.total) + " سورة بدون أي غلطة، ما شاء الله." : "رتبت " + ar(r.total) + " سورة كاملة.")
+      : r.mode === "combo" ? "رتبت " + ar(r.total) + " سورة، وأجبت صح على " + ar(r.correct) + " من " + ar(r.qtotal) + " سؤال."
+      : "أجبت صح على " + ar(r.correct) + " من " + ar(r.total) + " أسئلة.";
+    var f = $("facts"); f.innerHTML = "";
+    f.appendChild(fact("النطاق", r.label));
+    f.appendChild(fact("الطريقة", MODE_NAME[r.mode] || ""));
+    f.appendChild(fact("النتيجة", r.mode === "order" ? ar(r.total) + " سورة مرتبة" : r.mode === "combo" ? ar(r.correct) + " من " + ar(r.qtotal) + " (أسئلة)" : ar(r.correct) + " من " + ar(r.total)));
+    f.appendChild(fact(r.mode === "order" ? "الأخطاء" : "الإجابات الخاطئة", ar(r.miss)));
+    if (r.mode !== "next") f.appendChild(fact("التلميحات", ar(r.hints)));
+    f.appendChild(fact("التاريخ الميلادي", fmtDate(ts)));
+    f.appendChild(fact("التاريخ الهجري", fmtHijri(ts)));
+
+    var wb = $("weak"), wc = $("weakChips"); wc.innerHTML = "";
+    wb.hidden = r.weak.length === 0;
+    r.weak.forEach(function(n){
+      var s = document.createElement("span"); s.textContent = ar(n) + ". " + NAMES[n - 1]; wc.appendChild(s);
+    });
+    $("copyBox").hidden = true;
+    show("s-res");
+
+    var C = 326.73, ring = $("ringVal"), sc = $("rScore");
+    ring.style.strokeDashoffset = C; sc.textContent = ar(0);
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      ring.style.strokeDashoffset = C * (1 - r.score / 100);
+      if (reduceMotion()){ sc.textContent = ar(r.score); return; }
+      var st = Date.now();
+      (function step(){
+        var k = Math.min(1, (Date.now() - st) / 1000);
+        sc.textContent = ar(Math.round(r.score * k));
+        if (k < 1) requestAnimationFrame(step);
+      })();
+    }); });
+    celebrate(r.score);
+    showCel(r);
+  }
+
+  $("retry").addEventListener("click", begin);
+  $("review").addEventListener("click", function(){ openStudy(false); });
+  $("home").addEventListener("click", function(){ renderHome(); show("s-home"); });
+  function wrongLines(r){
+    var L = [];
+    (r.mode === "next" ? [] : (r.wrongs || [])).forEach(function(w){ if (!w || !w.p) return; L.push("• ترتيب: السورة " + ar(w.e) + " (" + NAMES[w.e - 1] + ") اختلط عليه بـ " + w.p.map(function(x){ return NAMES[x - 1]; }).join("، ")); });
+    (r.qwrongs || (r.mode === "next" ? r.wrongs : []) || []).forEach(function(w){ L.push("• " + (w.d ? "بعد " : "قبل ") + NAMES[w.b - 1] + ": الصحيح " + NAMES[w.c - 1] + "، واختار " + NAMES[w.x - 1]); });
+    return L;
+  }
+  function resultText(r){
+    return "نتيجة " + r.name + "\nحلقة أبو نايف البطران - ترتيب السور (" + r.label + ")\nالطريقة: " + (MODE_NAME[r.mode] || "") + "\nالدرجة: " + ar(r.score) + "٪ (" + r.grade + ")\nالأخطاء: " + ar(r.miss) + (r.mode !== "next" ? "، التلميحات: " + ar(r.hints) : "") + "\nالزمن: " + fmtTime(r.time) + "\nالتاريخ الميلادي: " + fmtDate(r.ts) + "\nالتاريخ الهجري: " + fmtHijri(r.ts) + (wrongLines(r).length ? "\nالأخطاء بالتفصيل:\n" + wrongLines(r).join("\n") : "");
+  }
+  $("wa").addEventListener("click", function(){ if (!lastResult) return; var t = resultText(lastResult); if (t.length > 1200) t = t.slice(0, 1200) + "..."; var q = encodeURIComponent(t); var web = "https://wa.me/966508249987?text=" + q;
+    var app = "whatsapp://send?phone=966508249987&text=" + q;
+    var moved = false; function mark(){ if (document.hidden) moved = true; }
+    document.addEventListener("visibilitychange", mark);
+    location.href = app;
+    setTimeout(function(){ document.removeEventListener("visibilitychange", mark); if (!moved) location.href = web; }, 1500); });
+  /* ---------- teacher: send + dashboard (db) ---------- */
+  function useCap(n){ try { return window.claude && claude.use ? Promise.resolve(claude.use(n)) : Promise.resolve(null); } catch(e){ return Promise.resolve(null); } }
+  var dbP = null;
+  function getDb(){ if (!dbP) dbP = useCap("db").catch(function(){ return null; }); return dbP; }
+  function sendToTeacher(){
+    var note = $("sendNote"); $("wa").hidden = true; note.textContent = "جارٍ إرسال نتيجتك للمعلم...";
+    Promise.all([getDb(), useCap("user").catch(function(){ return null; })]).then(function(v){
+      var db = v[0], u = v[1];
+      if (!db || !u) throw 0;
+      return Promise.all([u.id(), u.can("data.write")]).then(function(x){
+        if (!x[0] || x[1] === false) throw 0;
+        var mine = history().filter(function(h){ return h.name === student; }).slice(-25);
+        return db.doc("attempts/" + x[0]).set({name:student, updated:Date.now(), items:mine});
+      });
+    }).then(function(){ note.textContent = "تم إرسال نتيجتك للمعلم ✓"; })
+      .catch(function(){ note.textContent = "ما قدرنا نرسلها تلقائيًا، اضغط «أرسل للمعلم (واتساب)»."; $("wa").hidden = false; });
+  }
+  function teacherCheck(){
+    useCap("user").then(function(u){ return u ? Promise.all([u.isOwner(), u.canEdit()]) : [false, false]; })
+      .then(function(x){ $("teacherBtn").hidden = !(x[0] || x[1]); }).catch(function(){});
+  }
+  function el(t, txt, cls){ var e = document.createElement(t); if (txt != null) e.textContent = txt; if (cls) e.className = cls; return e; }
+  $("teacherBtn").addEventListener("click", function(){
+    show("s-teacher"); var info = $("tInfo"), list = $("tList"); list.innerHTML = ""; info.textContent = "جارٍ التحميل...";
+    getDb().then(function(db){ if (!db) throw 0; return db.collection("attempts").get(); }).then(function(snap){
+      var rows = snap.docs.map(function(d){ return d.data(); }).filter(function(d){ return d && d.items && d.items.length; });
+      rows.sort(function(a, b){ return (b.updated || 0) - (a.updated || 0); });
+      info.textContent = rows.length ? ar(rows.length) + " طالب أرسلوا نتائجهم" : "ما وصلت أي محاولة بعد.";
+      rows.forEach(function(d){
+        var its = d.items.slice().reverse(), best = Math.max.apply(null, its.map(function(h){ return h.score; }));
+        var det = el("details", null, "stu"), sm = el("summary");
+        sm.appendChild(el("span", d.name)); sm.appendChild(el("span", ar(its.length) + " محاولة · أعلى درجة ")); sm.lastChild.appendChild(el("b", ar(best) + "٪"));
+        det.appendChild(sm);
+        its.forEach(function(h){
+          var a = el("div", null, "att"), t = el("div", null, "top");
+          t.appendChild(el("span", fmtDate(h.ts) + " · " + h.label + " · " + (MODE_NAME[h.mode] || "")));
+          t.appendChild(el("b", ar(h.score) + "٪ · " + fmtTime(h.time))); a.appendChild(t);
+          var wl = wrongLines(h);
+          if (wl.length){ var ul = el("ul"); wl.forEach(function(x){ ul.appendChild(el("li", x.replace("• ", ""))); }); a.appendChild(ul); }
+          else a.appendChild(el("span", "بدون أخطاء تفصيلية", "muted"));
+          det.appendChild(a);
+        });
+        list.appendChild(det);
+      });
+    }).catch(function(){ info.textContent = "تعذّر تحميل المحاولات."; });
+  });
+  $("tBack").addEventListener("click", function(){ renderHome(); show("s-home"); });
+  teacherCheck();
+  $("copy").addEventListener("click", function(){
+    var r = lastResult; if (!r) return;
+    var txt0 = "نتيجة " + r.name + "\n" +
+      "حلقة أبو نايف البطران - ترتيب السور (" + r.label + ")\n" +
+      "الطريقة: " + (r.mode === "order" ? "ترتيب السور" : "قبل وبعد") + "\n" +
+      "الدرجة: " + ar(r.score) + "٪ (" + r.grade + ")\n" +
+      "الأخطاء: " + ar(r.miss) + (r.mode === "order" ? "، التلميحات: " + ar(r.hints) : "") + "\n" +
+      "الزمن: " + fmtTime(r.time) + "\n" +
+      "التاريخ: " + fmtDate(r.ts), txt = resultText(r);
+    var box = $("copyBox");
+    function fallback(){ box.value = txt; box.hidden = false; box.focus(); box.select(); }
+    try {
+      navigator.clipboard.writeText(txt).then(function(){
+        $("copy").textContent = "تم النسخ"; setTimeout(function(){ $("copy").textContent = "انسخ النتيجة"; }, 1800);
+      }, fallback);
+    } catch(e){ fallback(); }
+  });
+
+  /* ---------- theme ---------- */
+  var MOON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+  var SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  function dark(){
+    var t = document.documentElement.getAttribute("data-theme");
+    if (t) return t === "dark";
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function setThemeIcon(){
+    var d = dark(), b = $("themeBtn");
+    b.innerHTML = d ? SUN : MOON;
+    b.setAttribute("aria-label", d ? "الوضع النهاري" : "الوضع الليلي");
+  }
+  $("themeBtn").addEventListener("click", function(){
+    var next = dark() ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("halaqaTheme", next); } catch(e){}
+    setThemeIcon();
+  });
+  try { var th = localStorage.getItem("halaqaTheme"); if (th) document.documentElement.setAttribute("data-theme", th); } catch(e){}
+  setThemeIcon();
+
+  /* ---------- start ---------- */
+  var saved = load("halaqaName", "");
+  if (saved) $("nameIn").value = saved;
+})();
+</script>
+
+</body></html>
